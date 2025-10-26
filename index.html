@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale-1.0" />
+  <title>Cazafantasmas</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============================================== -->
+  <!-- ===== PANTALLA DE INICIO ACTUALIZADA ===== -->
+  <!-- ============================================== -->
+  <div id="start-screen">
+    <div class="start-container">
+      <div class="text-content">
+        <p class="subject">Ciencias</p>
+        <h1 class="title">Cazafantasmas</h1>
+        <p class="description">
+          En este juego deberás cazar a los fantasmas correctos para ganar, apunta la linterna directamente hacia ellos para capturarlos, ¡Presta atención a la misión y no te equivoques o no sumarás puntos!
+        </p>
+        <div class="game-info">
+          <span>Tiempo Estimado: 5 Min</span>
+          <span>Record: 30 Puntos</span>
+        </div>
+        <button id="start-button">Empezar</button>
+      </div>
+      <img src="https://i.postimg.cc/Jn4scKVf/Captura-de-pantalla-2025-10-25-173819.png" class="image-placeholder">
+       
+    </img>
+    </div>
+  </div>
+  <!-- ============================================== -->
+  <!-- ===== FIN DE LA PANTALLA DE INICIO ===== -->
+  <!-- ============================================== -->
+
+
+  <!-- El div con la máscara ahora solo contiene el fondo y los fantasmas -->
+  <div id="cuarto-oscuro">
+    <div id="ghost-container"></div>
+  </div>
+
+  <!-- Flechas fuera de #cuarto-oscuro -->
+  <div id="arrow-left" class="arrow"></div>
+  <div id="arrow-right" class="arrow"></div>
+
+  <!-- HUD (siempre visible) -->
+  <div id="hud">
+    <!-- ===== NUEVO: Contenedor para agrupar puntaje y botón de pausa ===== -->
+    <div class="hud-left">
+      <div id="score">Puntaje: 0</div>
+      <button id="pause-button">||</button>
+    </div>
+    
+    <div id="title-container">
+      <div id="room-title" class="fade-in">SALÓN PRINCIPAL</div>
+      <div id="mission-display"></div>
+    </div>
+    <div id="mini-map">
+        <div id="map-container">
+            <div class="room" id="room-top"></div>
+            <div id="bottom-rooms">
+                <div class="room" id="room-bottom-left"></div>
+                <div class="room" id="room-bottom-right"></div>
+            </div>
+            <div id="player-dot"></div>
+        </div>
+    </div>
+  </div>
+
+  <!-- NUEVO: Elemento para mostrar mensajes de feedback -->
+  <div id="feedback-message"></div>
+
+  <!-- ============================================== -->
+  <!-- ===== NUEVA PANTALLA DE FINALIZACIÓN ===== -->
+  <!-- ============================================== -->
+  <div id="end-screen" style="display: none;">
+    <div class="end-container">
+      <h2>¡Misión Cumplida!</h2>
+      <p class="results-text">Has capturado a todos los fantasmas objetivo.</p>
+      <div class="final-stats">
+        <div class="stat-item">
+            <span>Puntuación Final</span>
+            <strong id="final-score">0</strong>
+        </div>
+        <div class="stat-item">
+            <span>Tiempo Tardado</span>
+            <strong id="final-time">00:00</strong>
+        </div>
+      </div>
+      <div class="end-buttons">
+        <button id="restart-button">Reiniciar</button>
+        <button id="home-button">Volver a Inicio</button>
+      </div>
+    </div>
+  </div>
+  <!-- ============================================== -->
+  <!-- ===== FIN DE PANTALLA DE FINALIZACIÓN ===== -->
+  <!-- ============================================== -->
+
+  <!-- ============================================== -->
+  <!-- ===== NUEVO: MENÚ DE PAUSA ===== -->
+  <!-- ============================================== -->
+  <div id="pause-menu" style="display: none;">
+    <div class="pause-container">
+        <h2>Pausa</h2>
+        <div class="slider-control">
+            <label for="music-slider">Música</label>
+            <input type="range" id="music-slider" min="0" max="1" step="0.01" value="0.3">
+        </div>
+        <div class="slider-control">
+            <label for="sfx-slider">Efectos</label>
+            <input type="range" id="sfx-slider" min="0" max="1" step="0.01" value="1">
+        </div>
+        <button id="resume-button">Reanudar</button>
+    </div>
+  </div>
+  <!-- ============================================== -->
+  <!-- ===== FIN DEL MENÚ DE PAUSA ===== -->
+  <!-- ============================================== -->
+
+
+  <script src="script.js" defer></script>
+</body>
+</html>

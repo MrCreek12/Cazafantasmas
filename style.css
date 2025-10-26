@@ -1,0 +1,633 @@
+/* ============================================== */
+/* ===== ESTILOS PARA LA PANTALLA DE INICIO ===== */
+/* ============================================== */
+#start-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0d1117; /* Fondo azul muy oscuro, casi negro */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  font-family: 'Quicksand', sans-serif; /* Fuente principal para toda la pantalla */
+}
+
+.start-container {
+  display: flex;
+  background: #161b22; /* Un azul oscuro para el contenedor */
+  padding: 30px 40px;
+  border-radius: 25px; /* Bordes bien redondeados como en la imagen */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada para el modo oscuro */
+  width: 90%;
+  max-width: 850px;
+  border: 1px solid #30363d; /* Borde azulado sutil */
+  align-items: center;
+  gap: 40px;
+}
+
+.text-content {
+  flex: 1.5; /* Damos más espacio al texto que a la imagen */
+  display: flex;
+  flex-direction: column;
+}
+
+.text-content .subject {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #8b949e; /* Un color azul-grisáceo claro para texto secundario */
+  font-weight: 500;
+}
+
+.text-content .title {
+  font-size: 2.8rem;
+  margin: 5px 0 0px 0;
+  color: #c9d1d9; /* Blanco o un azul muy pálido para el título principal */
+  font-weight: 700;
+  /* Efecto fantasmal añadido */
+  animation: ghostly-glow 4s ease-in-out infinite, float-effect 6s ease-in-out infinite;
+}
+
+.text-content .description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #8b949e; /* Un color más claro que el subject, fácil de leer */
+  margin-bottom: 30px;
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 30px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #a8b2d1; /* Mismo color que la descripción para consistencia */
+}
+
+#start-button {
+  background-color: #2f81f7; /* Un azul más brillante para el botón */
+  margin-top: 3rem;
+  color: white; /* El texto blanco se mantiene */
+  border: none;
+  padding: 14px 30px;
+  font-size: 1rem;
+  font-weight: 700; /* Usamos un peso más grueso para el botón */
+  border-radius: 50px; /* Forma de píldora perfecta */
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  align-self: flex-start; /* Alinea el botón a la izquierda */
+  font-family: 'Quicksand', sans-serif; /* Aseguramos la fuente correcta explícitamente */
+}
+
+#start-button:hover {
+  background-color: #58a6ff; /* Un azul más claro al pasar el mouse */
+}
+
+.image-placeholder {
+  flex: 1; /* Ocupa 1/3 del contenedor como pediste (1.5 + 1) */
+  margin-left: 1rem;
+  height: 320px;
+  border-radius: 15px;
+  background: #1d0c2e; /* El color original ya encaja bien con la temática */
+  /* Recreamos el efecto de red púrpura de la imagen */
+  background-image: 
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 50% 70%, rgba(255, 255, 255, 0.1) 2px, transparent 2px),
+    linear-gradient(160deg, #4f0070 0%, #1a001a 100%);
+}
+
+/* ============================================== */
+/* ===== FIN DE ESTILOS DE PANTALLA DE INICIO ===== */
+/* ============================================== */
+
+body {
+  margin: 0;
+  background-color: #000;
+  overflow: hidden;
+  font-family: 'Quicksand', sans-serif;
+  color: white;
+}
+
+/* Cuarto principal */
+#cuarto-oscuro {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  cursor: none;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  mask-image: radial-gradient(circle 250px at var(--mouse-x) var(--mouse-y),
+    rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.1) 70%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 250px at var(--mouse-x) var(--mouse-y),
+    rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.1) 70%, transparent 100%);
+}
+
+/* HUD fijo */
+#hud {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 20px;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 200;
+}
+
+/* Elementos dentro del HUD */
+#score {
+  font-size: 1.5em;
+  text-shadow: 2px 2px 4px black;
+  flex: 1;
+  text-align: left;
+}
+
+/* MODIFICADO: Contenedor para título y misión */
+#title-container {
+  flex: 2;
+  text-align: center;
+}
+
+#room-title {
+  font-size: 1.8rem;
+  font-weight: lighter;
+  text-shadow: 0 0 8px black;
+}
+
+/* NUEVO: Estilo para el texto de la misión */
+#mission-display {
+  font-size: 1.1rem;
+  color: #a0e9ff; /* Un color cian para que destaque */
+  text-shadow: 0 0 5px black;
+  margin-top: 5px;
+}
+
+/* Animación para el fade in del título */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* --- MAPA --- */
+#mini-map {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+}
+
+#map-container {
+    width: 100px;
+    height: 90px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: rgba(0,0,0,0.3);
+}
+
+#room-top {
+    height: 35%;
+    width: 100%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+#bottom-rooms {
+    display: flex;
+    justify-content: space-between;
+    height: 55%;
+}
+
+#room-bottom-left, #room-bottom-right {
+    width: 45%;
+    height: 100%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+#player-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: red;
+  border-radius: 50%;
+  transition: top 0.3s, left 0.3s;
+}
+
+/* --- FLECHAS --- */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 60px;
+  cursor: pointer;
+  z-index: 1000;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+.arrow:hover {
+  opacity: 1;
+}
+
+#arrow-left, #arrow-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#arrow-left {
+  left: 50px;
+  border-right: 25px solid white;
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,0.6));
+}
+
+#arrow-right {
+  right: 50px;
+  border-left: 25px solid white;
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,0.6));
+}
+
+#arrow-left:hover, #arrow-right:hover {
+  transform: translateY(-50%) scale(1.2);
+  filter: drop-shadow(0 0 10px rgba(255,255,255,1));
+}
+
+/* Fantasmas */
+#ghost-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ghost {
+  position: absolute;
+  /* Ancho reducido para que el fantasma tenga la proporción correcta */
+  width: 120px; 
+  /* Altura aumentada para dar espacio al texto arriba */
+  height: 160px; 
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="0" y="75" font-size="80">👻</text></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  /* NUEVO: Coloca la imagen del fantasma en la parte inferior del div */
+  background-position: center bottom;
+  pointer-events: auto;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+  opacity: 0.8;
+  display: flex;
+  /* MODIFICADO: Apila los elementos (el texto) verticalmente */
+  flex-direction: column;
+  /* MODIFICADO: Alinea el texto al inicio (arriba) */
+  justify-content: flex-start;
+  align-items: center;
+}
+.ghost.charging {
+  animation: shake 0.2s infinite;
+  filter: brightness(2) drop-shadow(0 0 10px white);
+}
+.ghost.popped {
+  transform: scale(1.5);
+  opacity: 0;
+}
+
+/* MODIFICADO: Estilo para la etiqueta dentro del fantasma */
+.ghost-tag {
+  color: white;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-shadow: 1px 1px 3px black;
+  /* ELIMINADO: El margin-top ya no es necesario, flexbox se encarga de la posición */
+  /* margin-top: 40px; */
+  padding-top: 5px; /* Un pequeño espacio para que no quede pegado al borde */
+  padding-left: 29px;
+}
+
+@keyframes shake {
+  0%,100% { transform: translate(1px, 1px) rotate(0deg); }
+  25% { transform: translate(-1px, -2px) rotate(-1deg); }
+  50% { transform: translate(-3px, 0px) rotate(1deg); }
+  75% { transform: translate(3px, 2px) rotate(0deg); }
+}
+
+/* NUEVO: Estilos para el mensaje de feedback */
+#feedback-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background-color: rgba(200, 50, 50, 0.85);
+  color: white;
+  padding: 20px 40px;
+  border-radius: 10px;
+  font-size: 2em;
+  font-weight: bold;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#feedback-message.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ============================================== */
+/* ===== ESTILOS PARA LA PANTALLA FINAL ===== */
+/* ============================================== */
+#end-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(13, 17, 23, 0.98); /* similar al inicio, pero un poco translúcido */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20000;
+  font-family: 'Quicksand', sans-serif;
+  color: #c9d1d9;
+}
+
+.end-container {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 25px;
+  padding: 40px 60px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.end-container h2 {
+  font-size: 2.2rem;
+  color: #58a6ff;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.results-text {
+  color: #8b949e;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+.final-stats {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 30px;
+  gap: 30px;
+}
+
+.stat-item {
+  background-color: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 15px;
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-item span {
+  font-size: 0.9rem;
+  color: #8b949e;
+  margin-bottom: 8px;
+}
+
+.stat-item strong {
+  font-size: 1.6rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.end-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.end-buttons button {
+  background-color: #2f81f7;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-family: 'Quicksand', sans-serif;
+}
+
+.end-buttons button:hover {
+  background-color: #58a6ff;
+  transform: scale(1.05);
+}
+
+/* Animación suave de aparición */
+#end-screen.show {
+  animation: fadeInEnd 0.4s ease-out forwards;
+}
+
+@keyframes fadeInEnd {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================== */
+/* =====     ANIMACIÓN TÍTULO FANTASMAL     ===== */
+/* ============================================== */
+@keyframes ghostly-glow {
+  0%, 100% {
+    text-shadow: 
+      0 0 5px #c9d1d9, 
+      0 0 10px #58a6ff, 
+      0 0 15px #58a6ff;
+  }
+  50% {
+    text-shadow: 
+      0 0 10px #c9d1d9, 
+      0 0 20px #58a6ff, 
+      0 0 30px #58a6ff;
+  }
+}
+
+@keyframes float-effect {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ============================================== */
+/* =====     ESTILOS DEL MENÚ DE PAUSA     ===== */
+/* ============================================== */
+
+/* Contenedor para puntaje y botón de pausa */
+.hud-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#pause-button {
+  background-color: rgba(16, 52, 104, 0.5);
+  border: 1px solid rgba(34, 68, 107, 0.7);
+  color: rgb(34, 148, 168);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+  pointer-events: auto; /* Asegurarse de que sea clickeable */
+}
+
+#pause-button:hover {
+  background-color: #122438;
+  transform: scale(1.1);
+}
+
+#pause-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(13, 17, 23, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 30000; /* Por encima de todo */
+  font-family: 'Quicksand', sans-serif;
+  color: #c9d1d9;
+}
+
+.pause-container {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 25px;
+  padding: 30px 50px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.pause-container h2 {
+  font-size: 2.2rem;
+  color: #58a6ff;
+  margin: 0;
+  font-weight: 700;
+}
+
+.slider-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.slider-control label {
+  font-size: 1.1rem;
+  margin-right: 20px;
+}
+
+.slider-control input[type="range"] {
+  flex-grow: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 70%;
+  height: 8px;
+  background: #30363d;
+  border-radius: 5px;
+  outline: none;
+}
+
+.slider-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #2f81f7;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid #c9d1d9;
+}
+
+.slider-control input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #2f81f7;
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid #c9d1d9;
+}
+
+#resume-button {
+  background-color: #2f81f7;
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  font-family: 'Quicksand', sans-serif;
+  margin-top: 10px;
+}
+
+#resume-button:hover {
+  background-color: #58a6ff;
+  transform: scale(1.05);
+}
+
+/* ===== NUEVO: Clase para congelar el juego ===== */
+.game-paused #ghost-container {
+  pointer-events: none; /* Desactiva eventos del mouse en fantasmas */
+}
